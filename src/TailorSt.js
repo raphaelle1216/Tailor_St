@@ -107,6 +107,80 @@ function loadCartIds() {
   }
 }
 
+const school = {
+  name: "Sha'arei Bina Torah Academy for Girls",
+  shortName: 'SBTAG',
+  dropOff: 'Place your donation in the Tailor St box next to the front office at 2907 Taylor St.',
+};
+
+function SchoolPicker() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event) {
+      if (!event.target.closest('.campus')) setOpen(false);
+    }
+    document.addEventListener('pointerdown', dismiss);
+    return () => document.removeEventListener('pointerdown', dismiss);
+  }, [open]);
+
+  return (
+    <div className="campus"
+      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          setOpen(false);
+          event.currentTarget.querySelector('button').focus();
+        }
+      }}
+    >
+      <button className="trigger" type="button" aria-expanded={open} aria-controls="schools" onClick={() => setOpen(!open)}>
+        School · {school.shortName}<i aria-hidden="true" />
+      </button>
+      <div id="schools" aria-hidden={!open}>
+        <div>
+          <button type="button" tabIndex={open ? 0 : -1} aria-current="true"
+            onClick={(event) => {
+              setOpen(false);
+              event.currentTarget.closest('.campus').querySelector('button').focus();
+            }}>
+            {school.name}<span aria-hidden="true">✓</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const testimonials = [
+  "I loved how simple it was to find what we needed for school on the beautiful website. Thank you!",
+  "Thanks, so nice!",
+  "Thank you for doing this!",
+  "Thank you very much!",
+  "Thanks so much!",
+  "So helpful and convenient!",
+  "Thank you for this service, I found what I needed so quickly!"
+];
+
+function TestimonialsView() {
+  return (
+    <section className="donate-page">
+      <div className="donate-hero">
+        <p className="eyebrow">Our community</p>
+        <h1>Testimonials</h1>
+      </div>
+      <div className="testimonial-grid">
+        {testimonials.map((quote) => (
+          <blockquote key={quote}>
+            <span aria-hidden="true">“</span>
+            <p>{quote}</p>
+          </blockquote>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function TailorSt() {
   const [view, setView] = useState('shop');
   const [uniforms, setUniforms] = useState(() => (hasSupabaseConfig ? [] : demoUniforms));
@@ -620,6 +694,9 @@ function TailorSt() {
           <button className={view === 'donate' ? 'active' : ''} onClick={() => setView('donate')} type="button">
             Donate
           </button>
+          <button className={view === 'testimonials' ? 'active' : ''} onClick={() => setView('testimonials')} type="button">
+            Testimonials
+          </button>
           <button
             aria-label={`Cart with ${cartItems.length} ${cartItems.length === 1 ? 'item' : 'items'}`}
             className="cart-nav-button"
@@ -649,6 +726,7 @@ function TailorSt() {
             </div>
           </section>
 
+          <SchoolPicker />
           {isLoading && availableUniforms.length === 0 ? (
             <section className="empty-state">
               <h2>Loading uniforms...</h2>
@@ -710,6 +788,8 @@ function TailorSt() {
         </>
       ) : view === 'donate' ? (
         <DonateView />
+      ) : view === 'testimonials' ? (
+        <TestimonialsView />
       ) : (
         <AdminView
           addItem={addItem}
@@ -869,6 +949,7 @@ function DonateView() {
         </p>
       </div>
 
+      <SchoolPicker />
       <div className="donation-steps" aria-label="Donation instructions">
         <article>
           <span>1</span>
@@ -892,7 +973,7 @@ function DonateView() {
           <div>
             <h2>Drop off at school</h2>
             <p>
-              Place your donation in the Tailor St box next to the front office at 2907 Taylor St.
+              {school.dropOff}
             </p>
           </div>
         </article>
