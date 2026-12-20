@@ -292,6 +292,7 @@ button {
 .status-message,
 .confirmation,
 .hero-section,
+.app-shell > .campus,
 .donate-page,
 .inventory-grid,
 .admin-grid,
@@ -1001,7 +1002,9 @@ button:disabled {
   }
 }
 
-.campus{position:relative;width:min(100%,360px);margin:0 0 26px;z-index:5}
+.campus { position: relative; z-index: 5; }
+.app-shell > .campus { margin-block: 22px; }
+#schools { max-width: 360px; }
 .campus button{display:flex;align-items:center;justify-content:space-between;width:100%;background:white;padding:15px 18px;font:inherit;font-weight:600;color:var(--ink);border-radius:12px;text-align:left}
 .campus .trigger{border:1px solid #ebcdd6;box-shadow:0 4px 14px #542a3510}
 .trigger i{width:9px;height:9px;border:solid var(--rose-deep);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .34s ease}
