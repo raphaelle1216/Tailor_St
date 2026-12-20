@@ -567,12 +567,12 @@ button {
 }
 
 .uniform-card .card-heading {
-  min-height: 2.5em;
-  font-size: 18px;
+  min-height: 3.75em;
+  font-size: 1.5rem;
 }
 
-@container (max-width: 310px) {
-  .uniform-card .card-heading { min-height: 3.75em; }
+@container (max-width: 305px) {
+  .uniform-card .card-heading { min-height: 5em; }
 }
 
 .uniform-card .card-heading h2 {
@@ -585,14 +585,22 @@ button {
 .uniform-card .card-heading span {
   min-width: 44px;
   text-align: center;
-  font-size: 14px;
-  line-height: 18px;
+  color: #963951;
+  font-size: 1.125rem;
+  line-height: 1.5rem;
 }
 
 .uniform-card-body {
-  font-size: 16px;
+  font-size: 1.1875rem;
   line-height: 1.4;
 }
+
+.uniform-card-body > button {
+  font-size: 1.1875rem;
+  min-height: 50px;
+}
+
+.uniform-card-body .muted { color: #595555; }
 
 @media (max-width: 860px) {
   .uniform-card img { height: min(88vw, 360px); }
