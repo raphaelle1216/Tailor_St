@@ -181,6 +181,8 @@ function TestimonialsView() {
   );
 }
 
+const middleSchoolSuffix = /\s*\(middle school only\)\s*$/i;
+
 function TailorSt() {
   const [view, setView] = useState('shop');
   const [uniforms, setUniforms] = useState(() => (hasSupabaseConfig ? [] : demoUniforms));
@@ -737,9 +739,12 @@ function TailorSt() {
               {visibleUniforms.map((item) => (
                 <article className="uniform-card" key={item.id}>
                   <img src={item.image_url || '/uniform-placeholder.svg'} alt="" />
+                  {middleSchoolSuffix.test(item.title) && (
+                    <span className="school-restriction">Middle school only</span>
+                  )}
                   <div className="uniform-card-body">
                     <div className="card-heading">
-                      <h2>{item.title}</h2>
+                      <h2>{item.title.replace(middleSchoolSuffix, '')}</h2>
                       <span>{item.size}</span>
                     </div>
                     <p>{item.category} · {item.condition}</p>
