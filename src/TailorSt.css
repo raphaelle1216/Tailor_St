@@ -509,6 +509,8 @@ button {
 }
 
 .uniform-card {
+  display: flex;
+  flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -533,8 +535,14 @@ button {
   width: 100%;
 }
 
+.uniform-card-body > button {
+  margin-top: auto;
+}
+
 .uniform-card-body {
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   gap: 12px;
   padding: 16px;
 }
