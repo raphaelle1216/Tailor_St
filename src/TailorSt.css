@@ -477,6 +477,7 @@ button {
 
 .inventory-grid {
   display: grid;
+  grid-auto-rows: 1fr;
   gap: 18px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: 22px;
@@ -509,6 +510,7 @@ button {
 }
 
 .uniform-card {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   background: var(--surface);
@@ -526,7 +528,9 @@ button {
 }
 
 .uniform-card img {
-  aspect-ratio: 1 / 1;
+  flex: none;
+  height: clamp(260px, 30vw, 360px);
+  object-position: center;
   background: #ffffff;
   box-sizing: border-box;
   display: block;
@@ -560,6 +564,38 @@ button {
   font-size: 1.35rem;
   line-height: 1.15;
   margin: 0;
+}
+
+.uniform-card .card-heading {
+  min-height: 2.5em;
+  font-size: 18px;
+}
+
+@container (max-width: 310px) {
+  .uniform-card .card-heading { min-height: 3.75em; }
+}
+
+.uniform-card .card-heading h2 {
+  font-size: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.uniform-card .card-heading span {
+  min-width: 44px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.uniform-card-body {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+@media (max-width: 860px) {
+  .uniform-card img { height: min(88vw, 360px); }
 }
 
 .card-heading span {
