@@ -836,7 +836,10 @@ function TailorSt() {
       <footer className="admin-access">
         <button
           className={view === 'admin' ? 'active' : ''}
-          onClick={() => setView('admin')}
+          onClick={() => {
+            setView('admin');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          }}
           type="button"
         >
           Admin
