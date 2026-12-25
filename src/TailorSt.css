@@ -938,6 +938,8 @@ form.admin-panel label {
 }
 
 .inventory-edit-row > div {
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
   min-width: 0;
 }
 
