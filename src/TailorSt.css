@@ -610,6 +610,13 @@ button {
   min-height: 50px;
 }
 
+.uniform-card button.added-to-cart,
+.uniform-card button.added-to-cart:hover {
+  background: var(--sage);
+  color: var(--charcoal);
+  opacity: 1;
+}
+
 .uniform-card-body .muted { color: #595555; }
 
 @media (max-width: 860px) {
