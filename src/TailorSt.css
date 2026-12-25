@@ -800,6 +800,7 @@ button:disabled {
 }
 
 .admin-grid {
+  align-items: start;
   display: grid;
   gap: 18px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -810,6 +811,26 @@ button:disabled {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 20px;
+}
+
+form.admin-panel {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+form.admin-panel > :not(label),
+form.admin-panel > label:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+form.admin-panel label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.slot-list {
+  max-height: 420px;
+  overflow-y: auto;
 }
 
 .admin-panel.wide {
@@ -1080,6 +1101,7 @@ button:disabled {
 .campus .trigger { width: min(100%, 215px); }
 #schools button { text-align: left; line-height: 1.4; }
 @media (max-width: 540px) {
+  form.admin-panel { grid-template-columns: minmax(0, 1fr); }
   .nav-actions { flex-wrap: wrap; }
   .nav-actions button { font-size: .83rem; padding: 10px 5px; }
   .nav-actions .cart-nav-button { gap: 3px; justify-content: center; }
