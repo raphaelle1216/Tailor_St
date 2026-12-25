@@ -1212,7 +1212,7 @@ function AdminView({
           <button disabled={isLoading} type="submit">Add slot</button>
         </form>
         <div className="slot-list">
-          {slots.map((slot) => (
+          {slots.filter((slot) => Number(slot.booked_count) > 0).map((slot) => (
             <div className="slot-edit-row" key={slot.id}>
               {editingSlotId === slot.id ? (
                 <form className="slot-edit-form" onSubmit={saveEditedSlot}>
